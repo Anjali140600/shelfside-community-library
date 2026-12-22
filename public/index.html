@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Browse and add books at the Shelfside community library." />
+    <title>Shelfside Community Library</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#books-heading">Skip to books</a>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Shelfside home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Shelfside</span>
+      </a>
+      <span class="location"><span aria-hidden="true">&#9679;</span> Community library</span>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">Your neighbourhood collection</p>
+        <h1 id="page-title">Good stories are<br />meant to be <em>shared.</em></h1>
+        <p class="intro-copy">Explore books donated by our community, or add a favourite for the next curious reader.</p>
+      </section>
+
+      <div class="workspace">
+        <section class="collection" aria-labelledby="books-heading">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">On our shelves</p>
+              <h2 id="books-heading">The collection <span id="book-count" class="count" aria-label="book count"></span></h2>
+            </div>
+            <button id="refresh-button" class="icon-button" type="button" aria-label="Refresh book list" title="Refresh books">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6v5h-5M4 18v-5h5M18.5 9A7 7 0 0 0 6 6.5L4 9m2 6a7 7 0 0 0 12 2.5L20 15" /></svg>
+            </button>
+          </div>
+
+          <div id="list-status" class="list-status" role="status" aria-live="polite"></div>
+          <div id="book-list" class="book-list" aria-busy="true">
+            <div class="book-card skeleton" aria-hidden="true"></div>
+            <div class="book-card skeleton" aria-hidden="true"></div>
+            <div class="book-card skeleton" aria-hidden="true"></div>
+          </div>
+
+          <details class="reviewer-tools">
+            <summary>Reviewer tools</summary>
+            <button id="preview-error" class="text-button" type="button">Preview loading failure</button>
+          </details>
+        </section>
+
+        <aside class="add-panel" aria-labelledby="form-heading">
+          <div class="form-heading">
+            <span class="form-number" aria-hidden="true">+</span>
+            <div>
+              <p class="section-kicker">Grow the collection</p>
+              <h2 id="form-heading">Add a book</h2>
+            </div>
+          </div>
+          <p class="form-intro">Know something worth passing on? Add it to our shared shelf.</p>
+
+          <div id="form-message" class="form-message" role="status" aria-live="polite" hidden></div>
+
+          <form id="book-form" novalidate>
+            <div class="field">
+              <label for="title">Book title <span aria-hidden="true">*</span></label>
+              <input id="title" name="title" autocomplete="off" maxlength="120" aria-describedby="title-error" required />
+              <p id="title-error" class="field-error"></p>
+            </div>
+            <div class="field">
+              <label for="author">Author <span aria-hidden="true">*</span></label>
+              <input id="author" name="author" autocomplete="off" maxlength="100" aria-describedby="author-error" required />
+              <p id="author-error" class="field-error"></p>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="publishedYear">Published year <small>Optional</small></label>
+                <input id="publishedYear" name="publishedYear" inputmode="numeric" maxlength="4" placeholder="e.g. 1984" aria-describedby="publishedYear-error" />
+                <p id="publishedYear-error" class="field-error"></p>
+              </div>
+              <div class="field">
+                <label for="isbn">ISBN <small>Optional</small></label>
+                <input id="isbn" name="isbn" autocomplete="off" maxlength="24" placeholder="e.g. 978-..." aria-describedby="isbn-error" />
+                <p id="isbn-error" class="field-error"></p>
+              </div>
+            </div>
+            <button id="submit-button" class="primary-button" type="submit">
+              <span>Add to the shelf</span><span aria-hidden="true">&#8594;</span>
+            </button>
+            <p class="required-note"><span aria-hidden="true">*</span> Required fields</p>
+          </form>
+        </aside>
+      </div>
+    </main>
+
+    <footer><span>Shelfside Community Library</span><span>Made for readers, by readers.</span></footer>
+  </body>
+</html>
